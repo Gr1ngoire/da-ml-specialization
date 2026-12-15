@@ -1,7 +1,7 @@
 import numpy as np
 
-from da_ml.preprocessing import split_features_target
-from da_ml.regression import evaluate, linear_model, run_task2
+from src.preprocessing import split_features_target
+from src.regression import evaluate, linear_model, run_task2
 
 
 def test_evaluate_respects_masks(housing):

@@ -3,7 +3,7 @@ import pandas as pd
 import pytest
 from sklearn.exceptions import NotFittedError
 
-from da_ml.preprocessing import TARGET, HousingPreprocessor, prepare_housing_dataset, split_features_target
+from src.preprocessing import TARGET, HousingPreprocessor, prepare_housing_dataset, split_features_target
 
 
 @pytest.fixture

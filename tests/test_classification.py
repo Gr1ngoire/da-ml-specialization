@@ -2,8 +2,8 @@ import numpy as np
 import pandas as pd
 from sklearn.model_selection import train_test_split
 
-from da_ml.classification import price_category_edges, run_task3, select_model, to_category
-from da_ml.preprocessing import split_features_target
+from src.classification import price_category_edges, run_task3, select_model, to_category
+from src.preprocessing import split_features_target
 
 
 def test_category_edges_come_from_training_prices():

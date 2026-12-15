@@ -4,11 +4,11 @@ The six practical tasks of the course, moved from a Colab notebook into an insta
 
 | Task | Module | What it does |
 |---|---|---|
-| 1 | `da_ml.preprocessing` | Housing data to numbers: `HousingPreprocessor` (fit/transform) |
-| 2 | `da_ml.regression` | Linear regression, anomalies, 5-fold cross-validation |
-| 3 | `da_ml.classification` | 10 price categories, model chosen by cross-validation (accuracy ≥ 45%) |
-| 4 | `da_ml.spam` | TF-IDF spam classifier (accuracy ≥ 70%, both classes) |
-| 5 | `da_ml.recommender` | MovieLens 100k recommendations with cosine similarity |
+| 1 | `src.preprocessing` | Housing data to numbers: `HousingPreprocessor` (fit/transform) |
+| 2 | `src.regression` | Linear regression, anomalies, 5-fold cross-validation |
+| 3 | `src.classification` | 10 price categories, model chosen by cross-validation (accuracy ≥ 45%) |
+| 4 | `src.spam` | TF-IDF spam classifier (accuracy ≥ 70%, both classes) |
+| 5 | `src.recommender` | MovieLens 100k recommendations with cosine similarity |
 | 6 | this README | TensorFlow Playground links |
 
 ## Install and run
@@ -17,8 +17,8 @@ The six practical tasks of the course, moved from a Colab notebook into an insta
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -e ".[dev]"
 pytest                      # unit tests on small synthetic data, no downloads
-python -m da_ml task1       # or task2 ... task5, or all
-python -m da_ml task3 --fast  # quick check of task 3 with tiny grids
+python -m src task1         # or task2 ... task5, or all
+python -m src task3 --fast  # quick check of task 3 with tiny grids
 ```
 
 The housing and spam datasets come from Kaggle through `kagglehub` (public, no API key). MovieLens 100k is downloaded from GroupLens into `data/` on first use.
@@ -26,8 +26,8 @@ The housing and spam datasets come from Kaggle through `kagglehub` (public, no A
 In Google Colab:
 
 ```python
-!pip install -q "git+https://github.com/<user>/da-ml-specialization.git@<branch>"
-!python -m da_ml all
+!pip install -q "git+https://github.com/Gr1ngoire/da-ml-specialization.git@<branch>"
+!python -m src all
 ```
 
 ## Changes after the review
@@ -84,14 +84,14 @@ Shared settings: learning rate 0.03, batch size 10, noise 0, train/test 50/50, n
 
 ```
 pyproject.toml          package metadata and dependencies
-src/da_ml/
+src/                    the package (imported as src)
   data.py               dataset download and loading
   preprocessing.py      task 1
   regression.py         task 2
   classification.py     task 3
   spam.py               task 4
   recommender.py        task 5
-  __main__.py           command line: python -m da_ml ...
+  __main__.py           command line: python -m src ...
 tests/                  pytest, synthetic data only
 .github/workflows/      runs the tests on every push and pull request
 ```
