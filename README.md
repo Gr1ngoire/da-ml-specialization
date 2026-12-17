@@ -13,12 +13,22 @@ The six practical tasks of the course, moved from a Colab notebook into an insta
 
 ## Install and run
 
+With [uv](https://docs.astral.sh/uv/), using the exact versions pinned in `uv.lock`:
+
+```bash
+uv sync --extra dev               # creates .venv and installs the locked versions
+uv run pytest                     # unit tests on small synthetic data, no downloads
+uv run python -m da_ml task1      # or task2 ... task5, or all
+uv run python -m da_ml task3 --fast  # quick check of task 3 with tiny grids
+```
+
+With plain pip (versions are resolved from the ranges in `pyproject.toml`):
+
 ```bash
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -e ".[dev]"
-pytest                      # unit tests on small synthetic data, no downloads
-python -m da_ml task1       # or task2 ... task5, or all
-python -m da_ml task3 --fast  # quick check of task 3 with tiny grids
+pytest
+python -m da_ml task1
 ```
 
 The housing and spam datasets come from Kaggle through `kagglehub` (public, no API key). MovieLens 100k is downloaded from GroupLens into `data/` on first use.
@@ -84,6 +94,7 @@ Shared settings: learning rate 0.03, batch size 10, noise 0, train/test 50/50, n
 
 ```
 pyproject.toml          package metadata and dependencies
+uv.lock                 exact versions of all dependencies (uv lock)
 src/da_ml/
   data.py               dataset download and loading
   preprocessing.py      task 1
