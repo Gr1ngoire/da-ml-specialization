@@ -1,4 +1,4 @@
-"""Command line: python -m src {task1,task2,task3,task4,task5,all} [--fast]"""
+"""Command line: python -m da_ml {task1,task2,task3,task4,task5,all} [--fast]"""
 from __future__ import annotations
 
 import argparse

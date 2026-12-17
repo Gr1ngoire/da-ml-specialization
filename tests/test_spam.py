@@ -1,6 +1,6 @@
 import pandas as pd
 
-from src.spam import clean_emails, run_task4
+from da_ml.spam import clean_emails, run_task4
 
 
 def make_spam(n_ham=60, n_spam=20):

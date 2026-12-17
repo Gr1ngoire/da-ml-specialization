@@ -20,12 +20,12 @@ dependencies = [
 dev = ["pytest>=7"]
 
 [project.scripts]
-da-ml = "src.__main__:main"
+da-ml = "da_ml.__main__:main"
 
-[tool.setuptools]
-packages = ["src"]
+[tool.setuptools.packages.find]
+where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["."]
+pythonpath = ["src"]
 filterwarnings = ["ignore:'C' was deprecated:FutureWarning"]

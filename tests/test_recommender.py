@@ -1,7 +1,7 @@
 import pandas as pd
 
-from src.data import MovieLens
-from src.recommender import rating_matrix, run_task5, similar_movies, similar_users
+from da_ml.data import MovieLens
+from da_ml.recommender import rating_matrix, run_task5, similar_movies, similar_users
 
 
 def make_ml():
